@@ -4,19 +4,15 @@
 
 **Live app:** https://smart-roster-management-manasvi.streamlit.app/ (no login needed)
 
----
-
 ## In 30 seconds
 
-| | |
+| Topic | Summary |
 |---|---|
 | **Problem** | 30+ people, 24 brands, 4 processes, 4 pods, and every brand has its own working days. One badly placed weekly off can leave a client with nobody. |
 | **What I built** | A scheduling engine plus a web app. Pick a month, press Generate, and get a full roster that is checked brand by brand, process by process, day by day. |
 | **Result on the sample data** | January 2027: 32 people, 24 brands, 3 holidays, 6 leave days and 2 comp-offs. **0 coverage gaps**, with 95 cover shifts booked automatically. |
 | **When something changes** | Mark anyone unavailable after generation. The month is re-checked instantly, the gap is explained, and the best helpers are suggested. One click books the fix. |
 | **Core idea** | Place what can't move first, then fit flexible things around it, then verify everything. The app never hides a gap. |
-
----
 
 ## Try it in 1 minute
 
@@ -25,8 +21,6 @@
 3. Under **Make a change**, set **Meera Pillai** to **Leave** on **2027-01-18** and press Apply. Farhan is also on leave that day, so **UrbanKicks drops to 1 of the 2 people it needs**. The app flags it, says why, and suggests who can cover.
 4. Under **Fix a gap**, pick a suggested helper and press **Book**. Problems go back to **0**.
 5. Open **Settings**, switch the month to **February**, press Save, then Generate. A new roster appears, with no code changed.
-
----
 
 ## Features
 
@@ -58,8 +52,6 @@
 - Company, pod, brand, process and employee views, colour-coded.
 - CSV download of the full roster.
 
----
-
 ## How it works
 
 ```mermaid
@@ -80,8 +72,6 @@ flowchart LR
 2. A **floater** on standby whose backup list includes that brand.
 3. A **working colleague from the same pod** who isn't already covering another brand that day. Among them, whoever has covered the least this month, so extra work is shared fairly.
 
----
-
 ## Sample data, built to test the hard cases
 
 - **32 employees** in **4 pods**, each with a pod lead.
@@ -97,8 +87,6 @@ flowchart LR
 
 - **2 floaters** (Sana, Dev) with no fixed brand, each the backup for 8 brands.
 - **January 2027:** New Year, Makar Sankranti and Republic Day; planned leaves that hit a single-owner brand (Zoom Shoes), a shared-process brand (UrbanKicks) and a 365-day brand (GreenBowl); and 2 comp-offs.
-
----
 
 ## Run locally
 
@@ -131,8 +119,6 @@ smart-roster-management/
 - **Preferred offs are wishes, not rules.** Client coverage always wins.
 - A regular employee covers **at most one extra brand per day** on top of their own.
 - Settings edited in the app last for the browser session. Default data lives in `data.py` and `month_data.py`.
-
----
 
 ## How I think
 
@@ -220,8 +206,6 @@ Counting people against rules across 24 brands and 31 days is repetitive and err
 3. **Approval and publishing workflow:** draft, pod lead review, publish, and notify people when a published roster changes.
 4. **AI conflict summaries:** a plain-language brief for the manager, like "3 gaps next week, all in Pod Beta; booking Siddharth fixes 2 of them."
 5. **Automated tests** for each rule, so future changes can't silently break the scheduling logic.
-
----
 
 ## Tools used
 
